@@ -41,9 +41,8 @@ class frr (
   Stdlib::Absolutepath          $log_file_path            = '/var/log/frr/bgpd.log',
   Frr::Log_level                $log_file_level           = 'debugging',
   Stdlib::Unixpath              $conf_file                = '/etc/frr/frr.conf',
-  Optional[Stdlib::IP::Address] $bgp_listenon             = undef
 ) {
-  ensure_packages([$package])
+  stdlib::ensure_packages([$package])
   file { '/etc/frr':
     ensure => directory,
     owner  => $owner,
