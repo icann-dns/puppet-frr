@@ -68,15 +68,15 @@ describe 'frr::bgpd' do
         it do
           is_expected.to contain_concat__fragment('frr_bgpd_head').with(
             order: '20',
-            target: '/etc/frr/frr.conf'
+            target: '/etc/frr/frr.conf',
           ).with_content(
-            %r{router bgp 64496}
+            %r{router bgp 64496},
           ).with_content(
-            %r{bgp router-id 192.0.2.1}
+            %r{bgp router-id 192.0.2.1},
           ).with_content(
-            %r{network 192.0.2.0/25}
+            %r{network 192.0.2.0/25},
           ).with_content(
-            %r{network 192.0.2.0/24}
+            %r{network 192.0.2.0/24},
           )
         end
 
@@ -84,73 +84,73 @@ describe 'frr::bgpd' do
           is_expected.to contain_concat__fragment('frr_bgpd_v6head').with(
             content: %r{address-family ipv6},
             order: '40',
-            target: '/etc/frr/frr.conf'
+            target: '/etc/frr/frr.conf',
           )
         end
 
         it do
           is_expected.to contain_concat__fragment('frr_bgpd_v6foot').with(
             order: '60',
-            target: '/etc/frr/frr.conf'
+            target: '/etc/frr/frr.conf',
           ).with_content(
-            %r{network 2001:DB8::/48}
+            %r{network 2001:DB8::/48},
           ).with_content(
-            %r{network 2001:DB8::/32}
+            %r{network 2001:DB8::/32},
           ).with_content(
-            %r{exit-address-family}
+            %r{exit-address-family},
           )
         end
 
         it do
           is_expected.to contain_concat__fragment('frr_bgpd_acl').with(
             order: '80',
-            target: '/etc/frr/frr.conf'
+            target: '/etc/frr/frr.conf',
           ).with_content(
-            %r{ip prefix-list default-route seq 1 permit 0.0.0.0/0}
+            %r{ip prefix-list default-route seq 1 permit 0.0.0.0/0},
           ).with_content(
-            %r{ip prefix-list deny seq 1 deny any}
+            %r{ip prefix-list deny seq 1 deny any},
           ).with_content(
-            %r{ip prefix-list deny-default-route seq 1 deny 0.0.0.0/0}
+            %r{ip prefix-list deny-default-route seq 1 deny 0.0.0.0/0},
           ).with_content(
-            %r{ip prefix-list deny-default-route seq 3 deny 10.0.0.0/8 le 24}
+            %r{ip prefix-list deny-default-route seq 3 deny 10.0.0.0/8 le 24},
           ).with_content(
-            %r{ip prefix-list deny-default-route seq 10 deny 192.168.0.0/16 le 24$}
+            %r{ip prefix-list deny-default-route seq 10 deny 192.168.0.0/16 le 24$},
           ).with_content(
-            %r{ip prefix-list deny-default-route seq 15 deny 10.0.0.0/8 le 24}
+            %r{ip prefix-list deny-default-route seq 15 deny 10.0.0.0/8 le 24},
           ).with_content(
-            %r{ip prefix-list deny-default-route seq 16 deny 192.168.0.0/24$}
+            %r{ip prefix-list deny-default-route seq 16 deny 192.168.0.0/24$},
           ).with_content(
-            %r{ip prefix-list deny-default-route seq 17 permit 0.0.0.0/0 le 24}
+            %r{ip prefix-list deny-default-route seq 17 permit 0.0.0.0/0 le 24},
           ).without_content(
-            %r{ip prefix-list prefix-v4 seq 1 deny any}
+            %r{ip prefix-list prefix-v4 seq 1 deny any},
           ).with_content(
-            %r{ip prefix-list prefix-v4 seq 2 permit 192.0.2.0/25}
+            %r{ip prefix-list prefix-v4 seq 2 permit 192.0.2.0/25},
           ).with_content(
-            %r{ip prefix-list prefix-v4 seq 3 permit 192.0.2.0/24}
+            %r{ip prefix-list prefix-v4 seq 3 permit 192.0.2.0/24},
           ).with_content(
-            %r{ip prefix-list specific-v4 seq 1 permit 192.0.2.0/25}
+            %r{ip prefix-list specific-v4 seq 1 permit 192.0.2.0/25},
           ).with_content(
-            %r{ipv6 prefix-list default-route seq 1 permit ::/0}
+            %r{ipv6 prefix-list default-route seq 1 permit ::/0},
           ).with_content(
-            %r{ipv6 prefix-list deny seq 1 deny any}
+            %r{ipv6 prefix-list deny seq 1 deny any},
           ).with_content(
-            %r{ipv6 prefix-list deny-default-route seq 1 deny ::/0}
+            %r{ipv6 prefix-list deny-default-route seq 1 deny ::/0},
           ).with_content(
-            %r{ipv6 prefix-list deny-default-route seq 2 deny 3ffe::/16 le 48}
+            %r{ipv6 prefix-list deny-default-route seq 2 deny 3ffe::/16 le 48},
           ).with_content(
-            %r{ipv6 prefix-list deny-default-route seq 10 deny ff00::/8 le 48}
+            %r{ipv6 prefix-list deny-default-route seq 10 deny ff00::/8 le 48},
           ).with_content(
-            %r{ipv6 prefix-list deny-default-route seq 11 deny 2001:db8:1::/48$}
+            %r{ipv6 prefix-list deny-default-route seq 11 deny 2001:db8:1::/48$},
           ).with_content(
-            %r{ipv6 prefix-list deny-default-route seq 12 permit ::/0 le 48}
+            %r{ipv6 prefix-list deny-default-route seq 12 permit ::/0 le 48},
           ).without_content(
-            %r{ipv6 prefix-list prefix-v6 seq 1 deny any}
+            %r{ipv6 prefix-list prefix-v6 seq 1 deny any},
           ).with_content(
-            %r{ipv6 prefix-list prefix-v6 seq 2 permit 2001:DB8::/48}
+            %r{ipv6 prefix-list prefix-v6 seq 2 permit 2001:DB8::/48},
           ).with_content(
-            %r{ipv6 prefix-list prefix-v6 seq 3 permit 2001:DB8::/32}
+            %r{ipv6 prefix-list prefix-v6 seq 3 permit 2001:DB8::/32},
           ).with_content(
-            %r{ipv6 prefix-list specific-v6 seq 1 permit 2001:DB8::/48}
+            %r{ipv6 prefix-list specific-v6 seq 1 permit 2001:DB8::/48},
           )
         end
 
@@ -158,14 +158,14 @@ describe 'frr::bgpd' do
           is_expected.to contain_concat__fragment('frr_bgpd_foot').with(
             content: %r{line vty},
             order:   '99',
-            target:  '/etc/frr/frr.conf'
+            target:  '/etc/frr/frr.conf',
           )
         end
 
         it do
           is_expected.to contain_ini_setting('bgpd').with(
             setting: 'bgpd',
-            value: 'yes'
+            value: 'yes',
           )
         end
       end
@@ -178,15 +178,15 @@ describe 'frr::bgpd' do
 
           it do
             is_expected.to contain_concat__fragment(
-              'frr_bgpd_acl'
+              'frr_bgpd_acl',
             ).with_content(
-              %r{ip prefix-list deny-default-route seq 1 deny 0.0.0.0/0}
+              %r{ip prefix-list deny-default-route seq 1 deny 0.0.0.0/0},
             ).with_content(
-              %r{ip prefix-list deny-default-route seq 2 deny 10.0.0.0/8 le 24}
+              %r{ip prefix-list deny-default-route seq 2 deny 10.0.0.0/8 le 24},
             ).with_content(
-              %r{ip prefix-list deny-default-route seq 3 deny 192.168.0.0/24$}
+              %r{ip prefix-list deny-default-route seq 3 deny 192.168.0.0/24$},
             ).with_content(
-              %r{ip prefix-list deny-default-route seq 4 permit 0.0.0.0/0 le 24}
+              %r{ip prefix-list deny-default-route seq 4 permit 0.0.0.0/0 le 24},
             )
           end
         end
@@ -198,15 +198,15 @@ describe 'frr::bgpd' do
 
           it do
             is_expected.to contain_concat__fragment(
-              'frr_bgpd_acl'
+              'frr_bgpd_acl',
             ).with_content(
-              %r{ipv6 prefix-list deny-default-route seq 1 deny ::/0}
+              %r{ipv6 prefix-list deny-default-route seq 1 deny ::/0},
             ).with_content(
-              %r{ipv6 prefix-list deny-default-route seq 2 deny ff00::/8 le 48}
+              %r{ipv6 prefix-list deny-default-route seq 2 deny ff00::/8 le 48},
             ).with_content(
-              %r{ipv6 prefix-list deny-default-route seq 3 deny 2001:db8:1::/48$}
+              %r{ipv6 prefix-list deny-default-route seq 3 deny 2001:db8:1::/48$},
             ).with_content(
-              %r{ipv6 prefix-list deny-default-route seq 4 permit ::/0 le 48}
+              %r{ipv6 prefix-list deny-default-route seq 4 permit ::/0 le 48},
             )
           end
         end
@@ -219,30 +219,30 @@ describe 'frr::bgpd' do
           it do
             is_expected.to contain_concat__fragment('frr_bgpd_head').with(
               order: '20',
-              target: '/etc/frr/frr.conf'
+              target: '/etc/frr/frr.conf',
             ).with_content(
-              %r{network 192.0.2.0/25}
+              %r{network 192.0.2.0/25},
             ).with_content(
-              %r{network 10.0.0.0/24}
+              %r{network 10.0.0.0/24},
             ).with_content(
-              %r{network 192.0.2.0/24}
+              %r{network 192.0.2.0/24},
             )
           end
 
           it do
             is_expected.to contain_concat__fragment('frr_bgpd_acl').with(
               order: '80',
-              target: '/etc/frr/frr.conf'
+              target: '/etc/frr/frr.conf',
             ).with_content(
-              %r{ip prefix-list prefix-v4 seq 2 permit 192.0.2.0/25}
+              %r{ip prefix-list prefix-v4 seq 2 permit 192.0.2.0/25},
             ).with_content(
-              %r{ip prefix-list prefix-v4 seq 3 permit 10.0.0.0/24}
+              %r{ip prefix-list prefix-v4 seq 3 permit 10.0.0.0/24},
             ).with_content(
-              %r{ip prefix-list prefix-v4 seq 4 permit 192.0.2.0/24}
+              %r{ip prefix-list prefix-v4 seq 4 permit 192.0.2.0/24},
             ).with_content(
-              %r{ip prefix-list specific-v4 seq 1 permit 192.0.2.0/25}
+              %r{ip prefix-list specific-v4 seq 1 permit 192.0.2.0/25},
             ).with_content(
-              %r{ip prefix-list specific-v4 seq 2 permit 10.0.0.0/24}
+              %r{ip prefix-list specific-v4 seq 2 permit 10.0.0.0/24},
             )
           end
         end
@@ -255,30 +255,30 @@ describe 'frr::bgpd' do
           it do
             is_expected.to contain_concat__fragment('frr_bgpd_head').with(
               order: '20',
-              target: '/etc/frr/frr.conf'
+              target: '/etc/frr/frr.conf',
             ).with_content(
-              %r{network 192.0.2.0/25}
+              %r{network 192.0.2.0/25},
             ).with_content(
-              %r{network 10.0.0.0/24}
+              %r{network 10.0.0.0/24},
             ).with_content(
-              %r{network 192.0.2.0/24}
+              %r{network 192.0.2.0/24},
             )
           end
 
           it do
             is_expected.to contain_concat__fragment('frr_bgpd_acl').with(
               order: '80',
-              target: '/etc/frr/frr.conf'
+              target: '/etc/frr/frr.conf',
             ).with_content(
-              %r{ip prefix-list prefix-v4 seq 2 permit 192.0.2.0/25}
+              %r{ip prefix-list prefix-v4 seq 2 permit 192.0.2.0/25},
             ).with_content(
-              %r{ip prefix-list prefix-v4 seq 3 permit 192.0.2.0/24}
+              %r{ip prefix-list prefix-v4 seq 3 permit 192.0.2.0/24},
             ).with_content(
-              %r{ip prefix-list prefix-v4 seq 4 permit 10.0.0.0/24}
+              %r{ip prefix-list prefix-v4 seq 4 permit 10.0.0.0/24},
             ).with_content(
-              %r{ip prefix-list specific-v4 seq 1 permit 192.0.2.0/25}
+              %r{ip prefix-list specific-v4 seq 1 permit 192.0.2.0/25},
             ).without_content(
-              %r{ip prefix-list specific-v4 seq 2 permit 10.0.0.0/24}
+              %r{ip prefix-list specific-v4 seq 2 permit 10.0.0.0/24},
             )
           end
         end
@@ -291,28 +291,28 @@ describe 'frr::bgpd' do
           it do
             is_expected.to contain_concat__fragment('frr_bgpd_v6foot').with(
               order: '60',
-              target: '/etc/frr/frr.conf'
+              target: '/etc/frr/frr.conf',
             ).with_content(
-              %r{network 2001:DB8::/48}
+              %r{network 2001:DB8::/48},
             ).with_content(
-              %r{network 2001:DC8::/48}
+              %r{network 2001:DC8::/48},
             ).with_content(
-              %r{network 2001:DB8::/32}
+              %r{network 2001:DB8::/32},
             )
           end
 
           it do
             is_expected.to contain_concat__fragment('frr_bgpd_acl').with(
               order: '80',
-              target: '/etc/frr/frr.conf'
+              target: '/etc/frr/frr.conf',
             ).with_content(
-              %r{ipv6 prefix-list prefix-v6 seq 2 permit 2001:DB8::/48}
+              %r{ipv6 prefix-list prefix-v6 seq 2 permit 2001:DB8::/48},
             ).with_content(
-              %r{ipv6 prefix-list prefix-v6 seq 3 permit 2001:DC8::/48}
+              %r{ipv6 prefix-list prefix-v6 seq 3 permit 2001:DC8::/48},
             ).with_content(
-              %r{ipv6 prefix-list prefix-v6 seq 4 permit 2001:DB8::/32}
+              %r{ipv6 prefix-list prefix-v6 seq 4 permit 2001:DB8::/32},
             ).with_content(
-              %r{ipv6 prefix-list specific-v6 seq 1 permit 2001:DB8::/48}
+              %r{ipv6 prefix-list specific-v6 seq 1 permit 2001:DB8::/48},
             )
           end
         end
@@ -325,28 +325,28 @@ describe 'frr::bgpd' do
           it do
             is_expected.to contain_concat__fragment('frr_bgpd_v6foot').with(
               order: '60',
-              target: '/etc/frr/frr.conf'
+              target: '/etc/frr/frr.conf',
             ).with_content(
-              %r{network 2001:DB8::/48}
+              %r{network 2001:DB8::/48},
             ).with_content(
-              %r{network 2001:DC8::/48}
+              %r{network 2001:DC8::/48},
             ).with_content(
-              %r{network 2001:DB8::/32}
+              %r{network 2001:DB8::/32},
             )
           end
 
           it do
             is_expected.to contain_concat__fragment('frr_bgpd_acl').with(
               order: '80',
-              target: '/etc/frr/frr.conf'
+              target: '/etc/frr/frr.conf',
             ).with_content(
-              %r{ipv6 prefix-list prefix-v6 seq 2 permit 2001:DB8::/48}
+              %r{ipv6 prefix-list prefix-v6 seq 2 permit 2001:DB8::/48},
             ).with_content(
-              %r{ipv6 prefix-list prefix-v6 seq 3 permit 2001:DB8::/32}
+              %r{ipv6 prefix-list prefix-v6 seq 3 permit 2001:DB8::/32},
             ).with_content(
-              %r{ipv6 prefix-list prefix-v6 seq 4 permit 2001:DC8::/48}
+              %r{ipv6 prefix-list prefix-v6 seq 4 permit 2001:DC8::/48},
             ).with_content(
-              %r{ipv6 prefix-list specific-v6 seq 1 permit 2001:DB8::/48}
+              %r{ipv6 prefix-list specific-v6 seq 1 permit 2001:DB8::/48},
             )
           end
         end
@@ -359,15 +359,15 @@ describe 'frr::bgpd' do
           it do
             is_expected.to contain_concat__fragment('frr_bgpd_acl').with(
               order: '80',
-              target: '/etc/frr/frr.conf'
+              target: '/etc/frr/frr.conf',
             ).without_content(
-              %r{ipv6 prefix-list prefix-v6 seq 2 permit 2001:DB8::/48}
+              %r{ipv6 prefix-list prefix-v6 seq 2 permit 2001:DB8::/48},
             ).with_content(
-              %r{ipv6 prefix-list prefix-v6 seq 2 permit 2001:DB8::/32}
+              %r{ipv6 prefix-list prefix-v6 seq 2 permit 2001:DB8::/32},
             ).without_content(
-              %r{ip prefix-list prefix-v4 seq 2 permit 192.0.2.0/25}
+              %r{ip prefix-list prefix-v4 seq 2 permit 192.0.2.0/25},
             ).with_content(
-              %r{ip prefix-list prefix-v4 seq 2 permit 192.0.2.0/24}
+              %r{ip prefix-list prefix-v4 seq 2 permit 192.0.2.0/24},
             )
           end
         end
@@ -380,11 +380,11 @@ describe 'frr::bgpd' do
           it do
             is_expected.to contain_concat__fragment('frr_bgpd_acl').with(
               order: '80',
-              target: '/etc/frr/frr.conf'
+              target: '/etc/frr/frr.conf',
             ).with_content(
-              %r{ip prefix-list prefix-v4 seq 1 deny any}
+              %r{ip prefix-list prefix-v4 seq 1 deny any},
             ).with_content(
-              %r{ipv6 prefix-list prefix-v6 seq 1 deny any}
+              %r{ipv6 prefix-list prefix-v6 seq 1 deny any},
             )
           end
         end
@@ -397,11 +397,11 @@ describe 'frr::bgpd' do
           it do
             is_expected.to contain_concat__fragment('frr_bgpd_acl').with(
               order: '80',
-              target: '/etc/frr/frr.conf'
+              target: '/etc/frr/frr.conf',
             ).with_content(
-              %r{ip prefix-list prefix-v4 seq 1 deny any}
+              %r{ip prefix-list prefix-v4 seq 1 deny any},
             ).without_content(
-              %r{ipv6 prefix-list prefix-v6 seq 1 deny any}
+              %r{ipv6 prefix-list prefix-v6 seq 1 deny any},
             )
           end
         end
@@ -414,11 +414,11 @@ describe 'frr::bgpd' do
           it do
             is_expected.to contain_concat__fragment('frr_bgpd_acl').with(
               order: '80',
-              target: '/etc/frr/frr.conf'
+              target: '/etc/frr/frr.conf',
             ).without_content(
-              %r{ip prefix-list prefix-v4 seq 1 deny any}
+              %r{ip prefix-list prefix-v4 seq 1 deny any},
             ).with_content(
-              %r{ipv6 prefix-list prefix-v6 seq 1 deny any}
+              %r{ipv6 prefix-list prefix-v6 seq 1 deny any},
             )
           end
         end
@@ -431,11 +431,11 @@ describe 'frr::bgpd' do
           it do
             is_expected.to contain_concat__fragment('frr_bgpd_head').with(
               order: '20',
-              target: '/etc/frr/frr.conf'
+              target: '/etc/frr/frr.conf',
             ).with_content(
-              %r{^debug bgp as4}
+              %r{^debug bgp as4},
             ).with_content(
-              %r{^debug bgp events}
+              %r{^debug bgp events},
             )
           end
         end
@@ -448,7 +448,7 @@ describe 'frr::bgpd' do
           it do
             is_expected.to contain_ini_setting('bgpd').with(
               setting: 'bgpd',
-              value: 'no'
+              value: 'no',
             )
           end
         end

@@ -3,57 +3,63 @@
 require 'spec_helper_acceptance'
 
 describe 'frr class multi router' do
-  router1 = find_host_with_role(:router1)
-  router2 = find_host_with_role(:router2)
-  router1_ip = fact_on(router1, 'ipaddress')
-  router1_ip6 = '2001:db8:1::1'
-  router1_asn = '64496'
-  router2_ip = fact_on(router2, 'ipaddress')
-  router2_ip6 = '2001:db8:1::2'
-  router2_asn = '64497'
-  ipv6_network = '2001:db8:1::/64'
-  ipv4_network = router1_ip.sub(%r{\d+$}, '0/24')
+  let(:router1) { find_host_with_role(:router1) }
+  let(:router2) { find_host_with_role(:router2) }
+  let(:router1_ip) { fact_on(router1, 'ipaddress') }
+  let(:router1_ip6) { '2001:db8:1::1' }
+  let(:router1_asn) { '64496' }
+  let(:router2_ip) { fact_on(router2, 'ipaddress') }
+  let(:router2_ip6) { '2001:db8:1::2' }
+  let(:router2_asn) { '64497' }
+  let(:ipv6_network) { '2001:db8:1::/64' }
+  let(:ipv4_network) { router1_ip.sub(%r{\d+$}, '0/24') }
+
   on(router1, 'sysctl net.ipv6.conf.all.disable_ipv6=0')
   on(router2, 'sysctl net.ipv6.conf.all.disable_ipv6=0')
   on(router1, "ip -6 addr add #{router1_ip6}/64 dev eth0", acceptable_exit_codes: [0, 2])
   on(router2, "ip -6 addr add #{router2_ip6}/64 dev eth0", acceptable_exit_codes: [0, 2])
   context 'basic' do
-    pp1 = <<-EOF
-    class { '::frr': }
-    class { '::frr::bgpd':
-      my_asn => #{router1_asn},
-      router_id => '#{router1_ip}',
-      networks4 => [ '#{ipv4_network}'],
-      networks6 => [ '#{ipv6_network}'],
-      reject_bogons_v4 => false,
-      reject_bogons_v6 => false,
-      peers => {
-        '#{router2_asn}' => {
-          'addr4' => ['#{router2_ip}'],
-          'addr6' => ['#{router2_ip6}'],
-          'desc'  => 'TEST Network'
-          }
+    let(:pp1) do
+      <<-EOF
+      class { '::frr': }
+      class { '::frr::bgpd':
+        my_asn => #{router1_asn},
+        router_id => '#{router1_ip}',
+        networks4 => [ '#{ipv4_network}'],
+        networks6 => [ '#{ipv6_network}'],
+        reject_bogons_v4 => false,
+        reject_bogons_v6 => false,
+        peers => {
+          '#{router2_asn}' => {
+            'addr4' => ['#{router2_ip}'],
+            'addr6' => ['#{router2_ip6}'],
+            'desc'  => 'TEST Network'
+            }
+        }
       }
-    }
-    EOF
-    pp2 = <<-EOF
-    class { '::frr': }
-    class { '::frr::bgpd':
-      my_asn => #{router2_asn},
-      router_id => '#{router2_ip}',
-      networks4 => [ '#{ipv4_network}'],
-      networks6 => [ '#{ipv6_network}'],
-      reject_bogons_v4 => false,
-      reject_bogons_v6 => false,
-      peers => {
-        '#{router1_asn}' => {
-          'addr4' => ['#{router1_ip}'],
-          'addr6' => ['#{router1_ip6}'],
-          'desc'  => 'TEST Network'
-          }
+      EOF
+    end
+    let(:pp2) do
+      <<-EOF
+      class { '::frr': }
+      class { '::frr::bgpd':
+        my_asn => #{router2_asn},
+        router_id => '#{router2_ip}',
+        networks4 => [ '#{ipv4_network}'],
+        networks6 => [ '#{ipv6_network}'],
+        reject_bogons_v4 => false,
+        reject_bogons_v6 => false,
+        peers => {
+          '#{router1_asn}' => {
+            'addr4' => ['#{router1_ip}'],
+            'addr6' => ['#{router1_ip6}'],
+            'desc'  => 'TEST Network'
+            }
+        }
       }
-    }
-    EOF
+      EOF
+    end
+
     it 'work with no errors' do
       apply_manifest(pp1, catch_failures: true)
       apply_manifest_on(router2, pp2, catch_failures: true)

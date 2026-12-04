@@ -50,47 +50,47 @@ describe 'frr' do
             group: 'frr',
             mode: '0664',
             notify: 'Service[frr]',
-            owner: 'frr'
+            owner: 'frr',
           )
         end
 
         it do
           is_expected.to contain_concat__fragment('frr_head').with(
             order: '01',
-            target: '/etc/frr/frr.conf'
+            target: '/etc/frr/frr.conf',
           ).with_content(
-            %r{no log stdout}
+            %r{no log stdout},
           ).with_content(
-            %r{no log file}
+            %r{no log file},
           ).with_content(
-            %r{no log syslog}
+            %r{no log syslog},
           ).with_content(
-            %r{no log monitor}
+            %r{no log monitor},
           ).with_content(
-            %r{no log record-priority}
+            %r{no log record-priority},
           ).with_content(
-            %r{log timestamp precision 1}
+            %r{log timestamp precision 1},
           )
         end
 
         it do
           is_expected.to contain_file('/etc/profile.d/vtysh.sh').with(
             ensure: 'file',
-            source: 'puppet:///modules/frr/vtysh.sh'
+            source: 'puppet:///modules/frr/vtysh.sh',
           )
         end
 
         it do
           is_expected.to contain_service('frr').with(
             enable: 'true',
-            ensure: 'running'
+            ensure: 'running',
           )
         end
 
         it do
           is_expected.to contain_ini_setting('zebra').with(
             setting: 'zebra',
-            value: 'yes'
+            value: 'yes',
           )
         end
       end
@@ -126,7 +126,7 @@ describe 'frr' do
           it do
             is_expected.to contain_ini_setting('zebra').with(
               setting: 'zebra',
-              value:   'no'
+              value:   'no',
             )
           end
         end
@@ -139,11 +139,11 @@ describe 'frr' do
           it do
             is_expected.to contain_concat__fragment('frr_head').with(
               order: '01',
-              target: '/etc/frr/frr.conf'
+              target: '/etc/frr/frr.conf',
             ).with_content(
-              %r{^log syslog debugging}
+              %r{^log syslog debugging},
             ).with_content(
-              %r{^log facility daemon}
+              %r{^log facility daemon},
             )
           end
         end
@@ -156,11 +156,11 @@ describe 'frr' do
           it do
             is_expected.to contain_concat__fragment('frr_head').with(
               order: '01',
-              target: '/etc/frr/frr.conf'
+              target: '/etc/frr/frr.conf',
             ).with_content(
-              %r{^log syslog alerts}
+              %r{^log syslog alerts},
             ).with_content(
-              %r{^log facility daemon}
+              %r{^log facility daemon},
             )
           end
         end
@@ -173,11 +173,11 @@ describe 'frr' do
           it do
             is_expected.to contain_concat__fragment('frr_head').with(
               order: '01',
-              target: '/etc/frr/frr.conf'
+              target: '/etc/frr/frr.conf',
             ).with_content(
-              %r{^log syslog debugging}
+              %r{^log syslog debugging},
             ).with_content(
-              %r{^log facility local7}
+              %r{^log facility local7},
             )
           end
         end
@@ -190,9 +190,9 @@ describe 'frr' do
           it do
             is_expected.to contain_concat__fragment('frr_head').with(
               order: '01',
-              target: '/etc/frr/frr.conf'
+              target: '/etc/frr/frr.conf',
             ).with_content(
-              %r{^log monitor debugging}
+              %r{^log monitor debugging},
             )
           end
         end
@@ -205,9 +205,9 @@ describe 'frr' do
           it do
             is_expected.to contain_concat__fragment('frr_head').with(
               order: '01',
-              target: '/etc/frr/frr.conf'
+              target: '/etc/frr/frr.conf',
             ).with_content(
-              %r{^log monitor alerts}
+              %r{^log monitor alerts},
             )
           end
         end
@@ -220,9 +220,9 @@ describe 'frr' do
           it do
             is_expected.to contain_concat__fragment('frr_head').with(
               order: '01',
-              target: '/etc/frr/frr.conf'
+              target: '/etc/frr/frr.conf',
             ).with_content(
-              %r{^log record-priority}
+              %r{^log record-priority},
             )
           end
         end
@@ -235,9 +235,9 @@ describe 'frr' do
           it do
             is_expected.to contain_concat__fragment('frr_head').with(
               order: '01',
-              target: '/etc/frr/frr.conf'
+              target: '/etc/frr/frr.conf',
             ).with_content(
-              %r{^log timestamp precision 3}
+              %r{^log timestamp precision 3},
             )
           end
         end
@@ -250,9 +250,9 @@ describe 'frr' do
           it do
             is_expected.to contain_concat__fragment('frr_head').with(
               order: '01',
-              target: '/etc/frr/frr.conf'
+              target: '/etc/frr/frr.conf',
             ).with_content(
-              %r{^log stdout debugging}
+              %r{^log stdout debugging},
             )
           end
         end
@@ -265,9 +265,9 @@ describe 'frr' do
           it do
             is_expected.to contain_concat__fragment('frr_head').with(
               order: '01',
-              target: '/etc/frr/frr.conf'
+              target: '/etc/frr/frr.conf',
             ).with_content(
-              %r{^log stdout alerts}
+              %r{^log stdout alerts},
             )
           end
         end
@@ -280,9 +280,9 @@ describe 'frr' do
           it do
             is_expected.to contain_concat__fragment('frr_head').with(
               order: '01',
-              target: '/etc/frr/frr.conf'
+              target: '/etc/frr/frr.conf',
             ).with_content(
-              %r{^log file /var/log/frr/bgpd.log debugging}
+              %r{^log file /var/log/frr/bgpd.log debugging},
             )
           end
         end
@@ -295,9 +295,9 @@ describe 'frr' do
           it do
             is_expected.to contain_concat__fragment('frr_head').with(
               order: '01',
-              target: '/etc/frr/frr.conf'
+              target: '/etc/frr/frr.conf',
             ).with_content(
-              %r{^log file /var/log/frr/bgpd.log alerts}
+              %r{^log file /var/log/frr/bgpd.log alerts},
             )
           end
         end
@@ -310,9 +310,9 @@ describe 'frr' do
           it do
             is_expected.to contain_concat__fragment('frr_head').with(
               order: '01',
-              target: '/etc/frr/frr.conf'
+              target: '/etc/frr/frr.conf',
             ).with_content(
-              %r{^log file /bgpd.log debugging}
+              %r{^log file /bgpd.log debugging},
             )
           end
         end
@@ -322,7 +322,7 @@ describe 'frr' do
 
           it do
             is_expected.to contain_file('/etc/frr/zebra.conf').with_content(
-              %r{foo}
+              %r{foo},
             )
           end
         end
