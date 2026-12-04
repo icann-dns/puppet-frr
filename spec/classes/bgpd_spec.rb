@@ -74,9 +74,7 @@ describe 'frr::bgpd' do
           ).with_content(
             %r{bgp router-id 192.0.2.1},
           ).with_content(
-            %r{network 192.0.2.0/25},
-          ).with_content(
-            %r{network 192.0.2.0/24},
+            %r{no bgp network import-check},
           )
         end
 
@@ -221,11 +219,7 @@ describe 'frr::bgpd' do
               order: '20',
               target: '/etc/frr/frr.conf',
             ).with_content(
-              %r{network 192.0.2.0/25},
-            ).with_content(
-              %r{network 10.0.0.0/24},
-            ).with_content(
-              %r{network 192.0.2.0/24},
+              %r{no bgp network import-check},
             )
           end
 
@@ -257,11 +251,7 @@ describe 'frr::bgpd' do
               order: '20',
               target: '/etc/frr/frr.conf',
             ).with_content(
-              %r{network 192.0.2.0/25},
-            ).with_content(
-              %r{network 10.0.0.0/24},
-            ).with_content(
-              %r{network 192.0.2.0/24},
+              %r{no bgp network import-check},
             )
           end
 

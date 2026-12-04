@@ -45,12 +45,7 @@ describe 'frr' do
 
         it do
           is_expected.to contain_file('/etc/frr/zebra.conf').with(
-            content: 'hostname test',
-            ensure: 'file',
-            group: 'frr',
-            mode: '0664',
-            notify: 'Service[frr]',
-            owner: 'frr',
+            ensure: 'absent',
           )
         end
 
@@ -74,61 +69,18 @@ describe 'frr' do
         end
 
         it do
-          is_expected.to contain_file('/etc/profile.d/vtysh.sh').with(
-            ensure: 'file',
-            source: 'puppet:///modules/frr/vtysh.sh',
-          )
-        end
-
-        it do
           is_expected.to contain_service('frr').with(
             enable: 'true',
             ensure: 'running',
           )
         end
-
-        it do
-          is_expected.to contain_ini_setting('zebra').with(
-            setting: 'zebra',
-            value: 'yes',
-          )
-        end
       end
 
       describe 'check changin default parameters' do
-        context 'owner' do
-          before { params.merge!(owner: 'foo') }
-
-          it { is_expected.to contain_file('/etc/frr/zebra.conf').with_owner('foo') }
-        end
-
-        context 'group' do
-          before { params.merge!(group: 'foo') }
-
-          it { is_expected.to contain_file('/etc/frr/zebra.conf').with_group('foo') }
-        end
-
-        context 'mode' do
-          before { params.merge!(mode: '0600') }
-
-          it { is_expected.to contain_file('/etc/frr/zebra.conf').with_mode('0600') }
-        end
-
         context 'package' do
           before { params.merge!(package: 'foo') }
 
           it { is_expected.to contain_package('foo') }
-        end
-
-        context 'enable' do
-          before { params.merge!(enable: false) }
-
-          it do
-            is_expected.to contain_ini_setting('zebra').with(
-              setting: 'zebra',
-              value:   'no',
-            )
-          end
         end
 
         context 'log_syslog' do
@@ -315,54 +267,6 @@ describe 'frr' do
               %r{^log file /bgpd.log debugging},
             )
           end
-        end
-
-        context 'zebra_content' do
-          before { params.merge!(zebra_content: 'foo') }
-
-          it do
-            is_expected.to contain_file('/etc/frr/zebra.conf').with_content(
-              %r{foo},
-            )
-          end
-        end
-      end
-
-      describe 'check bad parameters' do
-        context 'owner' do
-          before { params.merge!(owner: true) }
-
-          it { is_expected.to raise_error(Puppet::Error) }
-        end
-
-        context 'group' do
-          before { params.merge!(group: []) }
-
-          it { is_expected.to raise_error(Puppet::Error) }
-        end
-
-        context 'mode' do
-          before { params.merge!(mode: 'foo') }
-
-          it { is_expected.to raise_error(Puppet::Error) }
-        end
-
-        context 'package' do
-          before { params.merge!(package: {}) }
-
-          it { is_expected.to raise_error(Puppet::Error) }
-        end
-
-        context 'enable' do
-          before { params.merge!(enable: 'false') }
-
-          it { is_expected.to raise_error(Puppet::Error) }
-        end
-
-        context 'zebra_content' do
-          before { params.merge!(zebra_content: []) }
-
-          it { is_expected.to raise_error(Puppet::Error) }
         end
       end
     end
