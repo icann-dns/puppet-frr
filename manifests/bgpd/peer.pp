@@ -14,14 +14,14 @@ define frr::bgpd::peer (
   Boolean                        $default_originate = false,
   Boolean                        $next_hop_self     = true,
   Frr::Routes_acl                $inbound_routes    = 'none',
-  String                         $desc              = undef,
   Array                          $communities       = [],
   Array[Stdlib::IP::Address::V4] $addr4             = [],
   Array[Stdlib::IP::Address::V6] $addr6             = [],
   Boolean                        $enforce_first_as  = true,
-  Optional[Integer[1,254]]       $multihop          = undef,
+  Optional[String]               $desc              = undef,
+  Optional[Integer[1, 254]]      $multihop          = undef,
   Optional[String]               $password          = undef,
-  Optional[Integer[1,32]]        $prepend           = undef,
+  Optional[Integer[1, 32]]       $prepend           = undef,
 ) {
   include frr::bgpd
 
