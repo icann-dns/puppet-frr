@@ -38,21 +38,21 @@ describe 'frr::bgpd::peer' do
         it do
           is_expected.to contain_concat__fragment('bgpd_peer_64497').with(
             order: '30',
-            target: '/etc/frr/frr.conf'
+            target: '/etc/frr/frr.conf',
           ).with_content(
-            %r{neighbor 192.0.2.2 remote-as 64497}
+            %r{neighbor 192.0.2.2 remote-as 64497},
           ).with_content(
-            %r{neighbor 192.0.2.2 description TEST Network}
+            %r{neighbor 192.0.2.2 description TEST Network},
           ).with_content(
-            %r{neighbor 192.0.2.2 soft-reconfiguration inbound}
+            %r{neighbor 192.0.2.2 soft-reconfiguration inbound},
           ).with_content(
-            %r{neighbor 192.0.2.2 prefix-list prefix-v4 out}
+            %r{neighbor 192.0.2.2 prefix-list prefix-v4 out},
           ).with_content(
-            %r{neighbor 192.0.2.2 prefix-list deny in}
+            %r{neighbor 192.0.2.2 prefix-list deny in},
           ).without_content(
-            %r{neighbor 192.0.2.2 prefix-list deny-default-route in}
+            %r{neighbor 192.0.2.2 prefix-list deny-default-route in},
           ).without_content(
-            %r{neighbor 192.0.2.2 route-map outbound-64497 out}
+            %r{neighbor 192.0.2.2 route-map outbound-64497 out},
           )
         end
 
@@ -60,20 +60,20 @@ describe 'frr::bgpd::peer' do
           is_expected.not_to contain_concat__fragment('bgpd_v6peer_64497').with(
             content: '',
             order: '50',
-            target: '/etc/frr/frr.conf'
+            target: '/etc/frr/frr.conf',
           )
         end
 
         it do
           is_expected.to contain_concat__fragment('frr_bgpd_routemap_64497').with(
             order: '90',
-            target: '/etc/frr/frr.conf'
+            target: '/etc/frr/frr.conf',
           ).without_content(
-            %r{route-map outbound-64497}
+            %r{route-map outbound-64497},
           ).without_content(
-            %r{route-map outbound-64497-v6}
+            %r{route-map outbound-64497-v6},
           ).without_content(
-            %r{set community}
+            %r{set community},
           )
         end
       end
@@ -87,27 +87,27 @@ describe 'frr::bgpd::peer' do
           it do
             is_expected.to contain_concat__fragment('bgpd_peer_64497').with(
               order: '30',
-              target: '/etc/frr/frr.conf'
+              target: '/etc/frr/frr.conf',
             ).with_content(
-              %r{neighbor 192.0.2.2 remote-as 64497}
+              %r{neighbor 192.0.2.2 remote-as 64497},
             ).with_content(
-              %r{neighbor 192.0.2.2 description TEST Network}
+              %r{neighbor 192.0.2.2 description TEST Network},
             ).with_content(
-              %r{neighbor 192.0.2.2 soft-reconfiguration inbound}
+              %r{neighbor 192.0.2.2 soft-reconfiguration inbound},
             ).with_content(
-              %r{neighbor 192.0.2.2 prefix-list prefix-v4 out}
+              %r{neighbor 192.0.2.2 prefix-list prefix-v4 out},
             ).with_content(
-              %r{neighbor 192.0.2.2 prefix-list deny in}
+              %r{neighbor 192.0.2.2 prefix-list deny in},
             ).with_content(
-              %r{neighbor 192.0.2.3 remote-as 64497}
+              %r{neighbor 192.0.2.3 remote-as 64497},
             ).with_content(
-              %r{neighbor 192.0.2.3 description TEST Network}
+              %r{neighbor 192.0.2.3 description TEST Network},
             ).with_content(
-              %r{neighbor 192.0.2.3 soft-reconfiguration inbound}
+              %r{neighbor 192.0.2.3 soft-reconfiguration inbound},
             ).with_content(
-              %r{neighbor 192.0.2.3 prefix-list prefix-v4 out}
+              %r{neighbor 192.0.2.3 prefix-list prefix-v4 out},
             ).with_content(
-              %r{neighbor 192.0.2.3 prefix-list deny in}
+              %r{neighbor 192.0.2.3 prefix-list deny in},
             )
           end
         end
@@ -120,17 +120,17 @@ describe 'frr::bgpd::peer' do
           it do
             is_expected.to contain_concat__fragment('bgpd_v6peer_64497').with(
               order: '50',
-              target: '/etc/frr/frr.conf'
+              target: '/etc/frr/frr.conf',
             ).with_content(
-              %r{neighbor 2001:DB8::2 activate}
+              %r{neighbor 2001:DB8::2 activate},
             ).with_content(
-              %r{neighbor 2001:DB8::2 soft-reconfiguration inbound}
+              %r{neighbor 2001:DB8::2 soft-reconfiguration inbound},
             ).with_content(
-              %r{neighbor 2001:DB8::2 prefix-list prefix-v6 out}
+              %r{neighbor 2001:DB8::2 prefix-list prefix-v6 out},
             ).with_content(
-              %r{neighbor 2001:DB8::2 prefix-list deny in}
+              %r{neighbor 2001:DB8::2 prefix-list deny in},
             ).without_content(
-              %r{neighbor 2001:DB8::2 route-map outbound-64497-v6 out}
+              %r{neighbor 2001:DB8::2 route-map outbound-64497-v6 out},
             )
           end
         end
@@ -143,23 +143,23 @@ describe 'frr::bgpd::peer' do
           it do
             is_expected.to contain_concat__fragment('bgpd_v6peer_64497').with(
               order: '50',
-              target: '/etc/frr/frr.conf'
+              target: '/etc/frr/frr.conf',
             ).with_content(
-              %r{neighbor 2001:DB8::2 activate}
+              %r{neighbor 2001:DB8::2 activate},
             ).with_content(
-              %r{neighbor 2001:DB8::2 soft-reconfiguration inbound}
+              %r{neighbor 2001:DB8::2 soft-reconfiguration inbound},
             ).with_content(
-              %r{neighbor 2001:DB8::2 prefix-list prefix-v6 out}
+              %r{neighbor 2001:DB8::2 prefix-list prefix-v6 out},
             ).with_content(
-              %r{neighbor 2001:DB8::2 prefix-list deny in}
+              %r{neighbor 2001:DB8::2 prefix-list deny in},
             ).with_content(
-              %r{neighbor 2001:DB8::3 activate}
+              %r{neighbor 2001:DB8::3 activate},
             ).with_content(
-              %r{neighbor 2001:DB8::3 soft-reconfiguration inbound}
+              %r{neighbor 2001:DB8::3 soft-reconfiguration inbound},
             ).with_content(
-              %r{neighbor 2001:DB8::3 prefix-list prefix-v6 out}
+              %r{neighbor 2001:DB8::3 prefix-list prefix-v6 out},
             ).with_content(
-              %r{neighbor 2001:DB8::3 prefix-list deny in}
+              %r{neighbor 2001:DB8::3 prefix-list deny in},
             )
           end
         end
@@ -172,13 +172,13 @@ describe 'frr::bgpd::peer' do
           it do
             is_expected.to contain_concat__fragment('bgpd_peer_64497').with(
               order: '30',
-              target: '/etc/frr/frr.conf'
+              target: '/etc/frr/frr.conf',
             ).without_content(
-              %r{neighbor 192.0.2.2 prefix-list deny in}
+              %r{neighbor 192.0.2.2 prefix-list deny in},
             ).without_content(
-              %r{neighbor 192.0.2.2 prefix-list default-route in}
+              %r{neighbor 192.0.2.2 prefix-list default-route in},
             ).with_content(
-              %r{neighbor 192.0.2.2 prefix-list deny-default-route in}
+              %r{neighbor 192.0.2.2 prefix-list deny-default-route in},
             )
           end
         end
@@ -191,13 +191,13 @@ describe 'frr::bgpd::peer' do
           it do
             is_expected.to contain_concat__fragment('bgpd_peer_64497').with(
               order: '30',
-              target: '/etc/frr/frr.conf'
+              target: '/etc/frr/frr.conf',
             ).without_content(
-              %r{neighbor 192.0.2.2 prefix-list deny-default-route in}
+              %r{neighbor 192.0.2.2 prefix-list deny-default-route in},
             ).without_content(
-              %r{neighbor 192.0.2.2 prefix-list deny in}
+              %r{neighbor 192.0.2.2 prefix-list deny in},
             ).with_content(
-              %r{neighbor 192.0.2.2 prefix-list default-route in}
+              %r{neighbor 192.0.2.2 prefix-list default-route in},
             )
           end
         end
@@ -210,13 +210,13 @@ describe 'frr::bgpd::peer' do
           it do
             is_expected.to contain_concat__fragment('bgpd_peer_64497').with(
               order: '30',
-              target: '/etc/frr/frr.conf'
+              target: '/etc/frr/frr.conf',
             ).without_content(
-              %r{neighbor 192.0.2.2 prefix-list deny-default-route in}
+              %r{neighbor 192.0.2.2 prefix-list deny-default-route in},
             ).without_content(
-              %r{neighbor 192.0.2.2 prefix-list deny in}
+              %r{neighbor 192.0.2.2 prefix-list deny in},
             ).with_content(
-              %r{neighbor 192.0.2.2 prefix-list default-route in}
+              %r{neighbor 192.0.2.2 prefix-list default-route in},
             )
           end
         end
@@ -229,13 +229,13 @@ describe 'frr::bgpd::peer' do
           it do
             is_expected.to contain_concat__fragment('bgpd_v6peer_64497').with(
               order: '50',
-              target: '/etc/frr/frr.conf'
+              target: '/etc/frr/frr.conf',
             ).with_content(
-              %r{neighbor 2001:DB8::2 prefix-list deny in}
+              %r{neighbor 2001:DB8::2 prefix-list deny in},
             ).without_content(
-              %r{neighbor 2001:DB8::2 prefix-list default-route in}
+              %r{neighbor 2001:DB8::2 prefix-list default-route in},
             ).without_content(
-              %r{neighbor 2001:DB8::2 prefix-list deny-default-route in}
+              %r{neighbor 2001:DB8::2 prefix-list deny-default-route in},
             )
           end
         end
@@ -248,13 +248,13 @@ describe 'frr::bgpd::peer' do
           it do
             is_expected.to contain_concat__fragment('bgpd_v6peer_64497').with(
               order: '50',
-              target: '/etc/frr/frr.conf'
+              target: '/etc/frr/frr.conf',
             ).without_content(
-              %r{neighbor 2001:DB8::2 prefix-list deny in}
+              %r{neighbor 2001:DB8::2 prefix-list deny in},
             ).with_content(
-              %r{neighbor 2001:DB8::2 prefix-list default-route in}
+              %r{neighbor 2001:DB8::2 prefix-list default-route in},
             ).without_content(
-              %r{neighbor 2001:DB8::2 prefix-list deny-default-route in}
+              %r{neighbor 2001:DB8::2 prefix-list deny-default-route in},
             )
           end
         end
@@ -267,13 +267,13 @@ describe 'frr::bgpd::peer' do
           it do
             is_expected.to contain_concat__fragment('bgpd_v6peer_64497').with(
               order: '50',
-              target: '/etc/frr/frr.conf'
+              target: '/etc/frr/frr.conf',
             ).without_content(
-              %r{neighbor 2001:DB8::2 prefix-list deny in}
+              %r{neighbor 2001:DB8::2 prefix-list deny in},
             ).with_content(
-              %r{neighbor 2001:DB8::2 prefix-list default-route in}
+              %r{neighbor 2001:DB8::2 prefix-list default-route in},
             ).without_content(
-              %r{neighbor 2001:DB8::2 prefix-list deny-default-route in}
+              %r{neighbor 2001:DB8::2 prefix-list deny-default-route in},
             )
           end
         end
@@ -286,13 +286,13 @@ describe 'frr::bgpd::peer' do
           it do
             is_expected.to contain_concat__fragment('bgpd_v6peer_64497').with(
               order: '50',
-              target: '/etc/frr/frr.conf'
+              target: '/etc/frr/frr.conf',
             ).without_content(
-              %r{neighbor 2001:DB8::2 prefix-list deny in}
+              %r{neighbor 2001:DB8::2 prefix-list deny in},
             ).without_content(
-              %r{neighbor 2001:DB8::2 prefix-list default-route in}
+              %r{neighbor 2001:DB8::2 prefix-list default-route in},
             ).with_content(
-              %r{neighbor 2001:DB8::2 prefix-list deny-default-route in}
+              %r{neighbor 2001:DB8::2 prefix-list deny-default-route in},
             )
           end
         end
@@ -305,24 +305,24 @@ describe 'frr::bgpd::peer' do
           it do
             is_expected.to contain_concat__fragment('bgpd_peer_64497').with(
               order: '30',
-              target: '/etc/frr/frr.conf'
+              target: '/etc/frr/frr.conf',
             ).with_content(
-              %r{neighbor 192.0.2.2 route-map outbound-64497 out}
+              %r{neighbor 192.0.2.2 route-map outbound-64497 out},
             )
           end
 
           it do
             is_expected.to contain_concat__fragment('frr_bgpd_routemap_64497').with(
               order: '90',
-              target: '/etc/frr/frr.conf'
+              target: '/etc/frr/frr.conf',
             ).with_content(
-              %r{route-map outbound-64497 permit 10}
+              %r{route-map outbound-64497 permit 10},
             ).with_content(
-              %r{route-map outbound-64497-v6 permit 10}
+              %r{route-map outbound-64497-v6 permit 10},
             ).without_content(
-              %r{no-export}
+              %r{no-export},
             ).with_content(
-              %r{set community 666:666}
+              %r{set community 666:666},
             )
           end
         end
@@ -335,22 +335,22 @@ describe 'frr::bgpd::peer' do
           it do
             is_expected.to contain_concat__fragment('bgpd_peer_64497').with(
               order: '30',
-              target: '/etc/frr/frr.conf'
+              target: '/etc/frr/frr.conf',
             ).with_content(
-              %r{neighbor 192.0.2.2 route-map outbound-64497 out}
+              %r{neighbor 192.0.2.2 route-map outbound-64497 out},
             )
           end
 
           it do
             is_expected.to contain_concat__fragment('frr_bgpd_routemap_64497').with(
               order: '90',
-              target: '/etc/frr/frr.conf'
+              target: '/etc/frr/frr.conf',
             ).with_content(
-              %r{route-map outbound-64497 permit 10}
+              %r{route-map outbound-64497 permit 10},
             ).with_content(
-              %r{route-map outbound-64497-v6 permit 10}
+              %r{route-map outbound-64497-v6 permit 10},
             ).with_content(
-              %r{set community\s+no-export}
+              %r{set community\s+no-export},
             )
           end
         end
@@ -363,24 +363,24 @@ describe 'frr::bgpd::peer' do
           it do
             is_expected.to contain_concat__fragment('bgpd_peer_64497').with(
               order: '30',
-              target: '/etc/frr/frr.conf'
+              target: '/etc/frr/frr.conf',
             ).with_content(
-              %r{neighbor 192.0.2.2 route-map outbound-64497 out}
+              %r{neighbor 192.0.2.2 route-map outbound-64497 out},
             )
           end
 
           it do
             is_expected.to contain_concat__fragment('frr_bgpd_routemap_64497').with(
               order: '90',
-              target: '/etc/frr/frr.conf'
+              target: '/etc/frr/frr.conf',
             ).with_content(
-              %r{route-map outbound-64497 permit 10}
+              %r{route-map outbound-64497 permit 10},
             ).with_content(
-              %r{route-map outbound-64497-v6 permit 10}
+              %r{route-map outbound-64497-v6 permit 10},
             ).without_content(
-              %r{no-export}
+              %r{no-export},
             ).with_content(
-              %r{set community 666:666 111:111}
+              %r{set community 666:666 111:111},
             )
           end
         end
@@ -393,22 +393,22 @@ describe 'frr::bgpd::peer' do
           it do
             is_expected.to contain_concat__fragment('bgpd_peer_64497').with(
               order: '30',
-              target: '/etc/frr/frr.conf'
+              target: '/etc/frr/frr.conf',
             ).with_content(
-              %r{neighbor 192.0.2.2 route-map outbound-64497 out}
+              %r{neighbor 192.0.2.2 route-map outbound-64497 out},
             )
           end
 
           it do
             is_expected.to contain_concat__fragment('frr_bgpd_routemap_64497').with(
               order: '90',
-              target: '/etc/frr/frr.conf'
+              target: '/etc/frr/frr.conf',
             ).with_content(
-              %r{route-map outbound-64497 permit 10}
+              %r{route-map outbound-64497 permit 10},
             ).with_content(
-              %r{route-map outbound-64497-v6 permit 10}
+              %r{route-map outbound-64497-v6 permit 10},
             ).with_content(
-              %r{set community 666:666 no-export}
+              %r{set community 666:666 no-export},
             )
           end
         end
@@ -421,33 +421,33 @@ describe 'frr::bgpd::peer' do
           it do
             is_expected.to contain_concat__fragment('bgpd_peer_64497').with(
               order: '30',
-              target: '/etc/frr/frr.conf'
+              target: '/etc/frr/frr.conf',
             ).with_content(
-              %r{neighbor 192.0.2.2 route-map outbound-64497 out}
+              %r{neighbor 192.0.2.2 route-map outbound-64497 out},
             )
           end
 
           it do
             is_expected.to contain_concat__fragment('bgpd_v6peer_64497').with(
               order: '50',
-              target: '/etc/frr/frr.conf'
+              target: '/etc/frr/frr.conf',
             ).with_content(
-              %r{neighbor 2001:DB8::2 route-map outbound-64497-v6 out}
+              %r{neighbor 2001:DB8::2 route-map outbound-64497-v6 out},
             )
           end
 
           it do
             is_expected.to contain_concat__fragment('frr_bgpd_routemap_64497').with(
               order: '90',
-              target: '/etc/frr/frr.conf'
+              target: '/etc/frr/frr.conf',
             ).with_content(
-              %r{route-map outbound-64497 permit 10}
+              %r{route-map outbound-64497 permit 10},
             ).with_content(
-              %r{route-map outbound-64497-v6 permit 10}
+              %r{route-map outbound-64497-v6 permit 10},
             ).without_content(
-              %r{no-export}
+              %r{no-export},
             ).with_content(
-              %r{set community 666:666}
+              %r{set community 666:666},
             )
           end
         end
@@ -460,31 +460,31 @@ describe 'frr::bgpd::peer' do
           it do
             is_expected.to contain_concat__fragment('bgpd_peer_64497').with(
               order: '30',
-              target: '/etc/frr/frr.conf'
+              target: '/etc/frr/frr.conf',
             ).with_content(
-              %r{neighbor 192.0.2.2 route-map outbound-64497 out}
+              %r{neighbor 192.0.2.2 route-map outbound-64497 out},
             )
           end
 
           it do
             is_expected.to contain_concat__fragment('bgpd_v6peer_64497').with(
               order: '50',
-              target: '/etc/frr/frr.conf'
+              target: '/etc/frr/frr.conf',
             ).with_content(
-              %r{neighbor 2001:DB8::2 route-map outbound-64497-v6 out}
+              %r{neighbor 2001:DB8::2 route-map outbound-64497-v6 out},
             )
           end
 
           it do
             is_expected.to contain_concat__fragment('frr_bgpd_routemap_64497').with(
               order: '90',
-              target: '/etc/frr/frr.conf'
+              target: '/etc/frr/frr.conf',
             ).with_content(
-              %r{route-map outbound-64497 permit 10}
+              %r{route-map outbound-64497 permit 10},
             ).with_content(
-              %r{route-map outbound-64497-v6 permit 10}
+              %r{route-map outbound-64497-v6 permit 10},
             ).with_content(
-              %r{set community\s+no-export}
+              %r{set community\s+no-export},
             )
           end
         end
@@ -497,33 +497,33 @@ describe 'frr::bgpd::peer' do
           it do
             is_expected.to contain_concat__fragment('bgpd_peer_64497').with(
               order: '30',
-              target: '/etc/frr/frr.conf'
+              target: '/etc/frr/frr.conf',
             ).with_content(
-              %r{neighbor 192.0.2.2 route-map outbound-64497 out}
+              %r{neighbor 192.0.2.2 route-map outbound-64497 out},
             )
           end
 
           it do
             is_expected.to contain_concat__fragment('bgpd_v6peer_64497').with(
               order: '50',
-              target: '/etc/frr/frr.conf'
+              target: '/etc/frr/frr.conf',
             ).with_content(
-              %r{neighbor 2001:DB8::2 route-map outbound-64497-v6 out}
+              %r{neighbor 2001:DB8::2 route-map outbound-64497-v6 out},
             )
           end
 
           it do
             is_expected.to contain_concat__fragment('frr_bgpd_routemap_64497').with(
               order: '90',
-              target: '/etc/frr/frr.conf'
+              target: '/etc/frr/frr.conf',
             ).with_content(
-              %r{route-map outbound-64497 permit 10}
+              %r{route-map outbound-64497 permit 10},
             ).with_content(
-              %r{route-map outbound-64497-v6 permit 10}
+              %r{route-map outbound-64497-v6 permit 10},
             ).without_content(
-              %r{no-export}
+              %r{no-export},
             ).with_content(
-              %r{set community 666:666 111:111}
+              %r{set community 666:666 111:111},
             )
           end
         end
@@ -536,31 +536,31 @@ describe 'frr::bgpd::peer' do
           it do
             is_expected.to contain_concat__fragment('bgpd_peer_64497').with(
               order: '30',
-              target: '/etc/frr/frr.conf'
+              target: '/etc/frr/frr.conf',
             ).with_content(
-              %r{neighbor 192.0.2.2 route-map outbound-64497 out}
+              %r{neighbor 192.0.2.2 route-map outbound-64497 out},
             )
           end
 
           it do
             is_expected.to contain_concat__fragment('bgpd_v6peer_64497').with(
               order: '50',
-              target: '/etc/frr/frr.conf'
+              target: '/etc/frr/frr.conf',
             ).with_content(
-              %r{neighbor 2001:DB8::2 route-map outbound-64497-v6 out}
+              %r{neighbor 2001:DB8::2 route-map outbound-64497-v6 out},
             )
           end
 
           it do
             is_expected.to contain_concat__fragment('frr_bgpd_routemap_64497').with(
               order: '90',
-              target: '/etc/frr/frr.conf'
+              target: '/etc/frr/frr.conf',
             ).with_content(
-              %r{route-map outbound-64497 permit 10}
+              %r{route-map outbound-64497 permit 10},
             ).with_content(
-              %r{route-map outbound-64497-v6 permit 10}
+              %r{route-map outbound-64497-v6 permit 10},
             ).with_content(
-              %r{set community 666:666 no-export}
+              %r{set community 666:666 no-export},
             )
           end
         end
@@ -573,9 +573,9 @@ describe 'frr::bgpd::peer' do
           it do
             is_expected.to contain_concat__fragment('bgpd_peer_64497').with(
               order: '30',
-              target: '/etc/frr/frr.conf'
+              target: '/etc/frr/frr.conf',
             ).with_content(
-              %r{neighbor 192.0.2.2 ebgp-multihop 5}
+              %r{neighbor 192.0.2.2 ebgp-multihop 5},
             )
           end
         end
@@ -588,11 +588,11 @@ describe 'frr::bgpd::peer' do
           it do
             is_expected.to contain_concat__fragment('bgpd_peer_64497').with(
               order: '30',
-              target: '/etc/frr/frr.conf'
+              target: '/etc/frr/frr.conf',
             ).with_content(
-              %r{neighbor 192.0.2.2 ebgp-multihop 5}
+              %r{neighbor 192.0.2.2 ebgp-multihop 5},
             ).with_content(
-              %r{neighbor 2001:DB8::2 ebgp-multihop 5}
+              %r{neighbor 2001:DB8::2 ebgp-multihop 5},
             )
           end
         end
@@ -605,9 +605,9 @@ describe 'frr::bgpd::peer' do
           it do
             is_expected.to contain_concat__fragment('bgpd_peer_64497').with(
               order: '30',
-              target: '/etc/frr/frr.conf'
+              target: '/etc/frr/frr.conf',
             ).with_content(
-              %r{neighbor 192.0.2.2 password password}
+              %r{neighbor 192.0.2.2 password password},
             )
           end
         end
@@ -620,11 +620,11 @@ describe 'frr::bgpd::peer' do
           it do
             is_expected.to contain_concat__fragment('bgpd_peer_64497').with(
               order: '30',
-              target: '/etc/frr/frr.conf'
+              target: '/etc/frr/frr.conf',
             ).with_content(
-              %r{neighbor 192.0.2.2 password password}
+              %r{neighbor 192.0.2.2 password password},
             ).with_content(
-              %r{neighbor 2001:DB8::2 password password}
+              %r{neighbor 2001:DB8::2 password password},
             )
           end
         end
@@ -637,20 +637,20 @@ describe 'frr::bgpd::peer' do
           it do
             is_expected.to contain_concat__fragment('bgpd_peer_64497').with(
               order: '30',
-              target: '/etc/frr/frr.conf'
+              target: '/etc/frr/frr.conf',
             ).with_content(
-              %r{neighbor 192.0.2.2 route-map outbound-64497 out}
+              %r{neighbor 192.0.2.2 route-map outbound-64497 out},
             )
           end
 
           it do
             is_expected.to contain_concat__fragment('frr_bgpd_routemap_64497').with(
               order: '90',
-              target: '/etc/frr/frr.conf'
+              target: '/etc/frr/frr.conf',
             ).with_content(
-              %r{route-map outbound-64497 permit 10}
+              %r{route-map outbound-64497 permit 10},
             ).with_content(
-              %r{set as-path prepend 64496 64496 64496}
+              %r{set as-path prepend 64496 64496 64496},
             )
           end
         end
@@ -663,31 +663,31 @@ describe 'frr::bgpd::peer' do
           it do
             is_expected.to contain_concat__fragment('bgpd_peer_64497').with(
               order: '30',
-              target: '/etc/frr/frr.conf'
+              target: '/etc/frr/frr.conf',
             ).with_content(
-              %r{neighbor 192.0.2.2 route-map outbound-64497 out}
+              %r{neighbor 192.0.2.2 route-map outbound-64497 out},
             )
           end
 
           it do
             is_expected.to contain_concat__fragment('bgpd_v6peer_64497').with(
               order: '50',
-              target: '/etc/frr/frr.conf'
+              target: '/etc/frr/frr.conf',
             ).with_content(
-              %r{neighbor 2001:DB8::2 route-map outbound-64497-v6 out}
+              %r{neighbor 2001:DB8::2 route-map outbound-64497-v6 out},
             )
           end
 
           it do
             is_expected.to contain_concat__fragment('frr_bgpd_routemap_64497').with(
               order: '90',
-              target: '/etc/frr/frr.conf'
+              target: '/etc/frr/frr.conf',
             ).with_content(
-              %r{route-map outbound-64497 permit 10}
+              %r{route-map outbound-64497 permit 10},
             ).with_content(
-              %r{route-map outbound-64497-v6 permit 10}
+              %r{route-map outbound-64497-v6 permit 10},
             ).with_content(
-              %r{set as-path prepend 64496 64496 64496}
+              %r{set as-path prepend 64496 64496 64496},
             )
           end
         end

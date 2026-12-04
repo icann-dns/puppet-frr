@@ -19,7 +19,6 @@
 # @param log_monitor_level log to level
 # @param log_record_priority
 # @param log_timestamp_precision logging precission
-# @param bgp_listenon The IP address to listen on for BGP.
 class frr (
   String                        $owner                    = 'frr',
   String                        $group                    = 'frr',
@@ -34,16 +33,15 @@ class frr (
   Boolean                       $log_monitor              = false,
   Frr::Log_level                $log_monitor_level        = 'debugging',
   Boolean                       $log_record_priority      = false,
-  Integer[0,6]                  $log_timestamp_precision  = 1,
+  Integer[0, 6]                 $log_timestamp_precision  = 1,
   Boolean                       $log_stdout               = false,
   Frr::Log_level                $log_stdout_level         = 'debugging',
   Boolean                       $log_file                 = false,
   Stdlib::Absolutepath          $log_file_path            = '/var/log/frr/bgpd.log',
   Frr::Log_level                $log_file_level           = 'debugging',
   Stdlib::Unixpath              $conf_file                = '/etc/frr/frr.conf',
-  Optional[Stdlib::IP::Address] $bgp_listenon             = undef
 ) {
-  ensure_packages([$package])
+  stdlib::ensure_packages([$package])
   file { '/etc/frr':
     ensure => directory,
     owner  => $owner,

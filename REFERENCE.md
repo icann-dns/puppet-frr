@@ -7,7 +7,7 @@
 ### Classes
 
 * [`frr`](#frr): Frr routing server.
-* [`frr::bgpd`](#frr--bgpd)
+* [`frr::bgpd`](#frr--bgpd): bgpd class
 
 ### Defined types
 
@@ -15,6 +15,7 @@
 
 ### Data types
 
+* [`Frr::Debug_bgp`](#Frr--Debug_bgp)
 * [`Frr::Log_level`](#Frr--Log_level): Frr log level
 * [`Frr::Routes_acl`](#Frr--Routes_acl): Frr routes acl
 
@@ -48,7 +49,6 @@ The following parameters are available in the `frr` class:
 * [`log_monitor_level`](#-frr--log_monitor_level)
 * [`log_record_priority`](#-frr--log_record_priority)
 * [`log_timestamp_precision`](#-frr--log_timestamp_precision)
-* [`bgp_listenon`](#-frr--bgp_listenon)
 
 ##### <a name="-frr--owner"></a>`owner`
 
@@ -204,30 +204,20 @@ Default value: `false`
 
 ##### <a name="-frr--log_timestamp_precision"></a>`log_timestamp_precision`
 
-Data type: `Integer[0,6]`
+Data type: `Integer[0, 6]`
 
 logging precission
 
 Default value: `1`
 
-##### <a name="-frr--bgp_listenon"></a>`bgp_listenon`
-
-Data type: `Optional[Stdlib::IP::Address]`
-
-The IP address to listen on for BGP.
-
-Default value: `undef`
-
 ### <a name="frr--bgpd"></a>`frr::bgpd`
 
-The frr::bgpd class.
+bgpd class
 
 #### Parameters
 
 The following parameters are available in the `frr::bgpd` class:
 
-* [`fib_update`](#-frr--bgpd--fib_update)
-* [`peers`](#-frr--bgpd--peers)
 * [`my_asn`](#-frr--bgpd--my_asn)
 * [`router_id`](#-frr--bgpd--router_id)
 * [`enable`](#-frr--bgpd--enable)
@@ -240,12 +230,156 @@ The following parameters are available in the `frr::bgpd` class:
 * [`reject_bogons_v4`](#-frr--bgpd--reject_bogons_v4)
 * [`reject_bogons_v6`](#-frr--bgpd--reject_bogons_v6)
 * [`failover_server`](#-frr--bgpd--failover_server)
-* [`inject_static_routes`](#-frr--bgpd--inject_static_routes)
 * [`enable_advertisements`](#-frr--bgpd--enable_advertisements)
 * [`enable_advertisements_v4`](#-frr--bgpd--enable_advertisements_v4)
 * [`enable_advertisements_v6`](#-frr--bgpd--enable_advertisements_v6)
+* [`disable_import_check`](#-frr--bgpd--disable_import_check)
 * [`bgpd_cmd`](#-frr--bgpd--bgpd_cmd)
 * [`debug_bgp`](#-frr--bgpd--debug_bgp)
+* [`fib_update`](#-frr--bgpd--fib_update)
+* [`vty_bind`](#-frr--bgpd--vty_bind)
+* [`listen`](#-frr--bgpd--listen)
+* [`peers`](#-frr--bgpd--peers)
+
+##### <a name="-frr--bgpd--my_asn"></a>`my_asn`
+
+Data type: `Integer[1, 4294967295]`
+
+The local ASN number
+
+##### <a name="-frr--bgpd--router_id"></a>`router_id`
+
+Data type: `Stdlib::IP::Address::V4`
+
+The router_id
+
+##### <a name="-frr--bgpd--enable"></a>`enable`
+
+Data type: `Boolean`
+
+if to enable bgpd
+
+Default value: `true`
+
+##### <a name="-frr--bgpd--networks4"></a>`networks4`
+
+Data type: `Array[Stdlib::IP::Address::V4::CIDR]`
+
+List of v4 networks to advertise
+
+Default value: `[]`
+
+##### <a name="-frr--bgpd--failsafe_networks4"></a>`failsafe_networks4`
+
+Data type: `Array[Stdlib::IP::Address::V4::CIDR]`
+
+List of v4 failsafe networks to advertise
+
+Default value: `[]`
+
+##### <a name="-frr--bgpd--networks6"></a>`networks6`
+
+Data type: `Array[Stdlib::IP::Address::V6::CIDR]`
+
+List of v6 networks to advertise
+
+Default value: `[]`
+
+##### <a name="-frr--bgpd--failsafe_networks6"></a>`failsafe_networks6`
+
+Data type: `Array[Stdlib::IP::Address::V6::CIDR]`
+
+List of v6 failsafe networks to advertise
+
+Default value: `[]`
+
+##### <a name="-frr--bgpd--rejected_v4"></a>`rejected_v4`
+
+Data type: `Array[Stdlib::IP::Address::V4::CIDR]`
+
+list of v4 networks to reject
+
+Default value: `[]`
+
+##### <a name="-frr--bgpd--rejected_v6"></a>`rejected_v6`
+
+Data type: `Array[Stdlib::IP::Address::V6::CIDR]`
+
+list of v6 networks to reject
+
+Default value: `[]`
+
+##### <a name="-frr--bgpd--reject_bogons_v4"></a>`reject_bogons_v4`
+
+Data type: `Boolean`
+
+list of v4 bogons to reject
+
+Default value: `true`
+
+##### <a name="-frr--bgpd--reject_bogons_v6"></a>`reject_bogons_v6`
+
+Data type: `Boolean`
+
+list of v6 bogons to reject
+
+Default value: `true`
+
+##### <a name="-frr--bgpd--failover_server"></a>`failover_server`
+
+Data type: `Boolean`
+
+If this is a failover server
+
+Default value: `false`
+
+##### <a name="-frr--bgpd--enable_advertisements"></a>`enable_advertisements`
+
+Data type: `Boolean`
+
+weather we should advertise bgp networks
+
+Default value: `true`
+
+##### <a name="-frr--bgpd--enable_advertisements_v4"></a>`enable_advertisements_v4`
+
+Data type: `Boolean`
+
+weather we should advertise bgp v4networks
+
+Default value: `true`
+
+##### <a name="-frr--bgpd--enable_advertisements_v6"></a>`enable_advertisements_v6`
+
+Data type: `Boolean`
+
+weather we should advertise bgp v6networks
+
+Default value: `true`
+
+##### <a name="-frr--bgpd--disable_import_check"></a>`disable_import_check`
+
+Data type: `Boolean`
+
+disable import check
+
+Default value: `true`
+
+##### <a name="-frr--bgpd--bgpd_cmd"></a>`bgpd_cmd`
+
+Data type: `Stdlib::Absolutepath`
+
+location of bgp config comand
+
+Default value: `'/usr/lib/frr/bgpd'`
+
+##### <a name="-frr--bgpd--debug_bgp"></a>`debug_bgp`
+
+Data type: `Array[Frr::Debug_bgp]`
+
+Debug options
+
+Default value: `[]`
 
 ##### <a name="-frr--bgpd--fib_update"></a>`fib_update`
 
@@ -255,6 +389,22 @@ update the local fib
 
 Default value: `true`
 
+##### <a name="-frr--bgpd--vty_bind"></a>`vty_bind`
+
+Data type: `Stdlib::IP::Address`
+
+The IP address to bind the vtysh interface to
+
+Default value: `'127.0.0.1'`
+
+##### <a name="-frr--bgpd--listen"></a>`listen`
+
+Data type: `Array[Stdlib::IP::Address]`
+
+A list of IP addresses to listen on for BGP
+
+Default value: `[]`
+
 ##### <a name="-frr--bgpd--peers"></a>`peers`
 
 Data type: `Hash`
@@ -262,150 +412,6 @@ Data type: `Hash`
 A hash of peers
 
 Default value: `{}`
-
-##### <a name="-frr--bgpd--my_asn"></a>`my_asn`
-
-Data type: `Integer[1,4294967295]`
-
-
-
-Default value: `undef`
-
-##### <a name="-frr--bgpd--router_id"></a>`router_id`
-
-Data type: `Stdlib::IP::Address::V4`
-
-
-
-Default value: `undef`
-
-##### <a name="-frr--bgpd--enable"></a>`enable`
-
-Data type: `Boolean`
-
-
-
-Default value: `true`
-
-##### <a name="-frr--bgpd--networks4"></a>`networks4`
-
-Data type: `Array[Stdlib::IP::Address::V4::CIDR]`
-
-
-
-Default value: `[]`
-
-##### <a name="-frr--bgpd--failsafe_networks4"></a>`failsafe_networks4`
-
-Data type: `Array[Stdlib::IP::Address::V4::CIDR]`
-
-
-
-Default value: `[]`
-
-##### <a name="-frr--bgpd--networks6"></a>`networks6`
-
-Data type: `Array[Stdlib::IP::Address::V6::CIDR]`
-
-
-
-Default value: `[]`
-
-##### <a name="-frr--bgpd--failsafe_networks6"></a>`failsafe_networks6`
-
-Data type: `Array[Stdlib::IP::Address::V6::CIDR]`
-
-
-
-Default value: `[]`
-
-##### <a name="-frr--bgpd--rejected_v4"></a>`rejected_v4`
-
-Data type: `Array[Stdlib::IP::Address::V4::CIDR]`
-
-
-
-Default value: `[]`
-
-##### <a name="-frr--bgpd--rejected_v6"></a>`rejected_v6`
-
-Data type: `Array[Stdlib::IP::Address::V6::CIDR]`
-
-
-
-Default value: `[]`
-
-##### <a name="-frr--bgpd--reject_bogons_v4"></a>`reject_bogons_v4`
-
-Data type: `Boolean`
-
-
-
-Default value: `true`
-
-##### <a name="-frr--bgpd--reject_bogons_v6"></a>`reject_bogons_v6`
-
-Data type: `Boolean`
-
-
-
-Default value: `true`
-
-##### <a name="-frr--bgpd--failover_server"></a>`failover_server`
-
-Data type: `Boolean`
-
-
-
-Default value: `false`
-
-##### <a name="-frr--bgpd--inject_static_routes"></a>`inject_static_routes`
-
-Data type: `Boolean`
-
-
-
-Default value: `true`
-
-##### <a name="-frr--bgpd--enable_advertisements"></a>`enable_advertisements`
-
-Data type: `Boolean`
-
-
-
-Default value: `true`
-
-##### <a name="-frr--bgpd--enable_advertisements_v4"></a>`enable_advertisements_v4`
-
-Data type: `Boolean`
-
-
-
-Default value: `true`
-
-##### <a name="-frr--bgpd--enable_advertisements_v6"></a>`enable_advertisements_v6`
-
-Data type: `Boolean`
-
-
-
-Default value: `true`
-
-##### <a name="-frr--bgpd--bgpd_cmd"></a>`bgpd_cmd`
-
-Data type: `Stdlib::Absolutepath`
-
-
-
-Default value: `'/usr/lib/frr/bgpd'`
-
-##### <a name="-frr--bgpd--debug_bgp"></a>`debug_bgp`
-
-Data type: `Array`
-
-
-
-Default value: `[]`
 
 ## Defined types
 
@@ -422,10 +428,12 @@ The following parameters are available in the `frr::bgpd::peer` defined type:
 * [`desc`](#-frr--bgpd--peer--desc)
 * [`inbound_routes`](#-frr--bgpd--peer--inbound_routes)
 * [`communities`](#-frr--bgpd--peer--communities)
+* [`enforce_first_as`](#-frr--bgpd--peer--enforce_first_as)
 * [`multihop`](#-frr--bgpd--peer--multihop)
 * [`password`](#-frr--bgpd--peer--password)
 * [`prepend`](#-frr--bgpd--peer--prepend)
 * [`default_originate`](#-frr--bgpd--peer--default_originate)
+* [`next_hop_self`](#-frr--bgpd--peer--next_hop_self)
 
 ##### <a name="-frr--bgpd--peer--addr4"></a>`addr4`
 
@@ -445,7 +453,7 @@ Default value: `[]`
 
 ##### <a name="-frr--bgpd--peer--desc"></a>`desc`
 
-Data type: `String`
+Data type: `Optional[String]`
 
 The description of the peer.
 
@@ -467,9 +475,17 @@ The communities to accept.
 
 Default value: `[]`
 
+##### <a name="-frr--bgpd--peer--enforce_first_as"></a>`enforce_first_as`
+
+Data type: `Boolean`
+
+enforce first as on received routes.  disable this for route servers
+
+Default value: `true`
+
 ##### <a name="-frr--bgpd--peer--multihop"></a>`multihop`
 
-Data type: `Optional[Integer[1,254]]`
+Data type: `Optional[Integer[1, 254]]`
 
 The multihop value.
 
@@ -485,7 +501,7 @@ Default value: `undef`
 
 ##### <a name="-frr--bgpd--peer--prepend"></a>`prepend`
 
-Data type: `Optional[Integer[1,32]]`
+Data type: `Optional[Integer[1, 32]]`
 
 The prepend value.
 
@@ -499,7 +515,21 @@ Whether to default originate.
 
 Default value: `false`
 
+##### <a name="-frr--bgpd--peer--next_hop_self"></a>`next_hop_self`
+
+Data type: `Boolean`
+
+set next hop self
+
+Default value: `true`
+
 ## Data types
+
+### <a name="Frr--Debug_bgp"></a>`Frr::Debug_bgp`
+
+The Frr::Debug_bgp data type.
+
+Alias of `Enum['as4', 'events', 'filters', 'fsm', 'keepalives', 'updates', 'zebra']`
 
 ### <a name="Frr--Log_level"></a>`Frr::Log_level`
 
@@ -512,4 +542,3 @@ Alias of `Enum['alerts', 'critical', 'debugging', 'emergencies', 'errors', 'info
 Frr routes acl
 
 Alias of `Enum['all', 'none', 'default', 'v4default', 'v6default']`
-

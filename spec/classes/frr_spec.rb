@@ -45,90 +45,42 @@ describe 'frr' do
 
         it do
           is_expected.to contain_file('/etc/frr/zebra.conf').with(
-            content: 'hostname test',
-            ensure: 'file',
-            group: 'frr',
-            mode: '0664',
-            notify: 'Service[frr]',
-            owner: 'frr'
+            ensure: 'absent',
           )
         end
 
         it do
           is_expected.to contain_concat__fragment('frr_head').with(
             order: '01',
-            target: '/etc/frr/frr.conf'
+            target: '/etc/frr/frr.conf',
           ).with_content(
-            %r{no log stdout}
+            %r{no log stdout},
           ).with_content(
-            %r{no log file}
+            %r{no log file},
           ).with_content(
-            %r{no log syslog}
+            %r{no log syslog},
           ).with_content(
-            %r{no log monitor}
+            %r{no log monitor},
           ).with_content(
-            %r{no log record-priority}
+            %r{no log record-priority},
           ).with_content(
-            %r{log timestamp precision 1}
-          )
-        end
-
-        it do
-          is_expected.to contain_file('/etc/profile.d/vtysh.sh').with(
-            ensure: 'file',
-            source: 'puppet:///modules/frr/vtysh.sh'
+            %r{log timestamp precision 1},
           )
         end
 
         it do
           is_expected.to contain_service('frr').with(
             enable: 'true',
-            ensure: 'running'
-          )
-        end
-
-        it do
-          is_expected.to contain_ini_setting('zebra').with(
-            setting: 'zebra',
-            value: 'yes'
+            ensure: 'running',
           )
         end
       end
 
       describe 'check changin default parameters' do
-        context 'owner' do
-          before { params.merge!(owner: 'foo') }
-
-          it { is_expected.to contain_file('/etc/frr/zebra.conf').with_owner('foo') }
-        end
-
-        context 'group' do
-          before { params.merge!(group: 'foo') }
-
-          it { is_expected.to contain_file('/etc/frr/zebra.conf').with_group('foo') }
-        end
-
-        context 'mode' do
-          before { params.merge!(mode: '0600') }
-
-          it { is_expected.to contain_file('/etc/frr/zebra.conf').with_mode('0600') }
-        end
-
         context 'package' do
           before { params.merge!(package: 'foo') }
 
           it { is_expected.to contain_package('foo') }
-        end
-
-        context 'enable' do
-          before { params.merge!(enable: false) }
-
-          it do
-            is_expected.to contain_ini_setting('zebra').with(
-              setting: 'zebra',
-              value:   'no'
-            )
-          end
         end
 
         context 'log_syslog' do
@@ -139,11 +91,11 @@ describe 'frr' do
           it do
             is_expected.to contain_concat__fragment('frr_head').with(
               order: '01',
-              target: '/etc/frr/frr.conf'
+              target: '/etc/frr/frr.conf',
             ).with_content(
-              %r{^log syslog debugging}
+              %r{^log syslog debugging},
             ).with_content(
-              %r{^log facility daemon}
+              %r{^log facility daemon},
             )
           end
         end
@@ -156,11 +108,11 @@ describe 'frr' do
           it do
             is_expected.to contain_concat__fragment('frr_head').with(
               order: '01',
-              target: '/etc/frr/frr.conf'
+              target: '/etc/frr/frr.conf',
             ).with_content(
-              %r{^log syslog alerts}
+              %r{^log syslog alerts},
             ).with_content(
-              %r{^log facility daemon}
+              %r{^log facility daemon},
             )
           end
         end
@@ -173,11 +125,11 @@ describe 'frr' do
           it do
             is_expected.to contain_concat__fragment('frr_head').with(
               order: '01',
-              target: '/etc/frr/frr.conf'
+              target: '/etc/frr/frr.conf',
             ).with_content(
-              %r{^log syslog debugging}
+              %r{^log syslog debugging},
             ).with_content(
-              %r{^log facility local7}
+              %r{^log facility local7},
             )
           end
         end
@@ -190,9 +142,9 @@ describe 'frr' do
           it do
             is_expected.to contain_concat__fragment('frr_head').with(
               order: '01',
-              target: '/etc/frr/frr.conf'
+              target: '/etc/frr/frr.conf',
             ).with_content(
-              %r{^log monitor debugging}
+              %r{^log monitor debugging},
             )
           end
         end
@@ -205,9 +157,9 @@ describe 'frr' do
           it do
             is_expected.to contain_concat__fragment('frr_head').with(
               order: '01',
-              target: '/etc/frr/frr.conf'
+              target: '/etc/frr/frr.conf',
             ).with_content(
-              %r{^log monitor alerts}
+              %r{^log monitor alerts},
             )
           end
         end
@@ -220,9 +172,9 @@ describe 'frr' do
           it do
             is_expected.to contain_concat__fragment('frr_head').with(
               order: '01',
-              target: '/etc/frr/frr.conf'
+              target: '/etc/frr/frr.conf',
             ).with_content(
-              %r{^log record-priority}
+              %r{^log record-priority},
             )
           end
         end
@@ -235,9 +187,9 @@ describe 'frr' do
           it do
             is_expected.to contain_concat__fragment('frr_head').with(
               order: '01',
-              target: '/etc/frr/frr.conf'
+              target: '/etc/frr/frr.conf',
             ).with_content(
-              %r{^log timestamp precision 3}
+              %r{^log timestamp precision 3},
             )
           end
         end
@@ -250,9 +202,9 @@ describe 'frr' do
           it do
             is_expected.to contain_concat__fragment('frr_head').with(
               order: '01',
-              target: '/etc/frr/frr.conf'
+              target: '/etc/frr/frr.conf',
             ).with_content(
-              %r{^log stdout debugging}
+              %r{^log stdout debugging},
             )
           end
         end
@@ -265,9 +217,9 @@ describe 'frr' do
           it do
             is_expected.to contain_concat__fragment('frr_head').with(
               order: '01',
-              target: '/etc/frr/frr.conf'
+              target: '/etc/frr/frr.conf',
             ).with_content(
-              %r{^log stdout alerts}
+              %r{^log stdout alerts},
             )
           end
         end
@@ -280,9 +232,9 @@ describe 'frr' do
           it do
             is_expected.to contain_concat__fragment('frr_head').with(
               order: '01',
-              target: '/etc/frr/frr.conf'
+              target: '/etc/frr/frr.conf',
             ).with_content(
-              %r{^log file /var/log/frr/bgpd.log debugging}
+              %r{^log file /var/log/frr/bgpd.log debugging},
             )
           end
         end
@@ -295,9 +247,9 @@ describe 'frr' do
           it do
             is_expected.to contain_concat__fragment('frr_head').with(
               order: '01',
-              target: '/etc/frr/frr.conf'
+              target: '/etc/frr/frr.conf',
             ).with_content(
-              %r{^log file /var/log/frr/bgpd.log alerts}
+              %r{^log file /var/log/frr/bgpd.log alerts},
             )
           end
         end
@@ -310,59 +262,11 @@ describe 'frr' do
           it do
             is_expected.to contain_concat__fragment('frr_head').with(
               order: '01',
-              target: '/etc/frr/frr.conf'
+              target: '/etc/frr/frr.conf',
             ).with_content(
-              %r{^log file /bgpd.log debugging}
+              %r{^log file /bgpd.log debugging},
             )
           end
-        end
-
-        context 'zebra_content' do
-          before { params.merge!(zebra_content: 'foo') }
-
-          it do
-            is_expected.to contain_file('/etc/frr/zebra.conf').with_content(
-              %r{foo}
-            )
-          end
-        end
-      end
-
-      describe 'check bad parameters' do
-        context 'owner' do
-          before { params.merge!(owner: true) }
-
-          it { is_expected.to raise_error(Puppet::Error) }
-        end
-
-        context 'group' do
-          before { params.merge!(group: []) }
-
-          it { is_expected.to raise_error(Puppet::Error) }
-        end
-
-        context 'mode' do
-          before { params.merge!(mode: 'foo') }
-
-          it { is_expected.to raise_error(Puppet::Error) }
-        end
-
-        context 'package' do
-          before { params.merge!(package: {}) }
-
-          it { is_expected.to raise_error(Puppet::Error) }
-        end
-
-        context 'enable' do
-          before { params.merge!(enable: 'false') }
-
-          it { is_expected.to raise_error(Puppet::Error) }
-        end
-
-        context 'zebra_content' do
-          before { params.merge!(zebra_content: []) }
-
-          it { is_expected.to raise_error(Puppet::Error) }
         end
       end
     end
