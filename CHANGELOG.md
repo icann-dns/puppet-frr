@@ -1,3 +1,6 @@
+## 2026-12-14 0.7.0
+* Add support for listen address
+
 ## 2026-02-02 0.6.0
 * Drop inject static routes
 * add ability to disable import check
