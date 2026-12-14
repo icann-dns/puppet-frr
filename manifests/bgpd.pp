@@ -18,10 +18,12 @@
 # @param bgpd_cmd location of bgp config comand
 # @param debug_bgp Debug options
 # @param fib_update update the local fib
+# @param vty_bind The IP address to bind the vtysh interface to
+# @param listen A list of IP addresses to listen on for BGP
 # @param peers A hash of peers
 class frr::bgpd (
-  Integer[1,4294967295]                $my_asn                   = undef,
-  Stdlib::IP::Address::V4              $router_id                = undef,
+  Integer[1, 4294967295]               $my_asn,
+  Stdlib::IP::Address::V4              $router_id,
   Boolean                              $enable                   = true,
   Array[Stdlib::IP::Address::V4::CIDR] $networks4                = [],
   Array[Stdlib::IP::Address::V4::CIDR] $failsafe_networks4       = [],
@@ -39,6 +41,8 @@ class frr::bgpd (
   Stdlib::Absolutepath                 $bgpd_cmd                 = '/usr/lib/frr/bgpd',
   Array[Frr::Debug_bgp]                $debug_bgp                = [],
   Boolean                              $fib_update               = true,
+  Stdlib::IP::Address                  $vty_bind                 = '127.0.0.1',
+  Array[Stdlib::IP::Address]           $listen                   = [],
   Hash                                 $peers                    = {},
 ) {
   include frr
@@ -50,6 +54,8 @@ class frr::bgpd (
     "  network ${network}"
   }.join("\n")
 
+  $_listen = $listen.map |$ip| { "-l ${ip}" }.join(' ')
+  $bgpd_options = "\"   -A ${vty_bind} ${_listen}\""
   ini_setting {
     default:
       path    => '/etc/frr/daemons',
@@ -58,7 +64,10 @@ class frr::bgpd (
       require => Package[$frr::package];
     'bgpd':
       setting => 'bgpd',
-      value   => $enable.bool2str('yes','no');
+      value   => $enable.bool2str('yes', 'no');
+    'bgpd_options':
+      setting => 'bgpd_options',
+      value   => $bgpd_options;
   }
   concat::fragment { 'frr_bgpd_head':
     target  => $conf_file,

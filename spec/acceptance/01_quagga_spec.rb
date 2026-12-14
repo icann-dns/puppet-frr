@@ -4,7 +4,8 @@ require 'spec_helper_acceptance'
 
 describe 'frr class' do
   context 'defaults' do
-    pp = 'class {\'::frr\': }'
+    let(:pp) { 'class {\'::frr\': }' }
+
     it 'work with no errors' do
       apply_manifest(pp, catch_failures: true)
     end
@@ -19,22 +20,25 @@ describe 'frr class' do
   end
 
   context 'basic IPv4 peer' do
-    pp = <<-EOF
-    class { '::frr': }
-    class { '::frr::bgpd':
-      my_asn => 64496,
-      router_id => '192.0.2.1',
-      networks4 => [ '192.0.2.0/24'],
-      reject_bogons_v4 => false,
-      reject_bogons_v6 => false,
-      peers => {
-        '64497' => {
-          'addr4' => ['192.0.2.2'],
-          'desc'  => 'TEST Network'
-          }
+    let(:pp) do
+      <<-EOF
+      class { '::frr': }
+      class { '::frr::bgpd':
+        my_asn => 64496,
+        router_id => '192.0.2.1',
+        networks4 => [ '192.0.2.0/24'],
+        reject_bogons_v4 => false,
+        reject_bogons_v6 => false,
+        peers => {
+          '64497' => {
+            'addr4' => ['192.0.2.2'],
+            'desc'  => 'TEST Network'
+            }
+        }
       }
-    }
-    EOF
+      EOF
+    end
+
     it 'work with no errors' do
       apply_manifest(pp, catch_failures: true)
     end
@@ -66,22 +70,25 @@ describe 'frr class' do
   end
 
   context 'basic IPv6 peer' do
-    pp = <<-EOF
-    class { '::frr': }
-    class { '::frr::bgpd':
-      my_asn => 64496,
-      router_id => '192.0.2.1',
-      networks6 => [ '2001:DB8::/48'],
-      reject_bogons_v4 => false,
-      reject_bogons_v6 => false,
-      peers => {
-        '64497' => {
-          'addr6' => ['2001:DB8::2'],
-          'desc'  => 'TEST Network'
-          }
+    let(:pp) do
+      <<-EOF
+      class { '::frr': }
+      class { '::frr::bgpd':
+        my_asn => 64496,
+        router_id => '192.0.2.1',
+        networks6 => [ '2001:DB8::/48'],
+        reject_bogons_v4 => false,
+        reject_bogons_v6 => false,
+        peers => {
+          '64497' => {
+            'addr6' => ['2001:DB8::2'],
+            'desc'  => 'TEST Network'
+            }
+        }
       }
-    }
-    EOF
+      EOF
+    end
+
     it 'work with no errors' do
       apply_manifest(pp, catch_failures: true)
     end
@@ -113,24 +120,27 @@ describe 'frr class' do
   end
 
   context 'basic IPv6 & IPv4 peers' do
-    pp = <<-EOF
-    class { '::frr': }
-    class { '::frr::bgpd':
-      my_asn => 64496,
-      router_id => '192.0.2.1',
-      networks4 => [ '192.0.2.0/24'],
-      networks6 => [ '2001:DB8::/48'],
-      reject_bogons_v4 => false,
-      reject_bogons_v6 => false,
-      peers => {
-        '64497' => {
-          'addr4' => ['192.0.2.2'],
-          'addr6' => ['2001:DB8::2'],
-          'desc'  => 'TEST Network'
-          }
+    let(:pp) do
+      <<-EOF
+      class { '::frr': }
+      class { '::frr::bgpd':
+        my_asn => 64496,
+        router_id => '192.0.2.1',
+        networks4 => [ '192.0.2.0/24'],
+        networks6 => [ '2001:DB8::/48'],
+        reject_bogons_v4 => false,
+        reject_bogons_v6 => false,
+        peers => {
+          '64497' => {
+            'addr4' => ['192.0.2.2'],
+            'addr6' => ['2001:DB8::2'],
+            'desc'  => 'TEST Network'
+            }
+        }
       }
-    }
-    EOF
+      EOF
+    end
+
     it 'work with no errors' do
       apply_manifest(pp, catch_failures: true)
     end

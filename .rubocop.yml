@@ -10,3 +10,5 @@ RSpec/RepeatedExampleGroupDescription:
   Enabled: false
 RSpec/RepeatedExampleGroupBody:
   Enabled: false
+RSpec/IndexedLet:
+  Enabled: false
